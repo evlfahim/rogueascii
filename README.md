@@ -3,7 +3,12 @@ Zero-dependency terminal roguelike: procedural dungeons, permadeath, built-in ma
 
 ## Run
 - `npm test` — run the test harness
-- `npm start` / `node src/cli.js` — launch (CLI lands in step 11)
+- `npm start` / `node src/cli.js play` — launch a run
+- `node src/cli.js seed --seed 42` — print seed/map info
+- `node src/cli.js editor --map mymap.txt` — open the built-in map editor
+- `node src/cli.js help` — full usage
+
+CLI commands: `play` (default; `--seed`, `--difficulty`, `--load`, `--save`), `editor` (`--map`, `--load`), `seed` (`--seed`, `--difficulty`, `--out`), `help`. `--version` prints the version.
 
 ## Renderer
 `src/render.js` produces ANSI strings (no I/O): `renderFrame` (HUD + viewport + minimap + log), `renderMap`, `renderHud`, `renderMinimap`, `renderLog`, `viewport`, `color`, `COLORS`. Pure and deterministic — safe to use from any host.

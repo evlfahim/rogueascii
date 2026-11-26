@@ -13,6 +13,7 @@ Plain Node.js ESM (>= 20), no runtime dependencies, ANSI terminal UI, `node:test
 - `node src/cli.js editor` — open a blank editor; on quit with unsaved changes it auto-writes `map.txt` in the current directory (overwriting it after backing up to `map.txt.bak`)
 - `node src/cli.js help` — full usage
 
+Editor load errors include a hint of the expected format (ASCII rows of `#`/`.`/`S` for `--map`, JSON `editor-map` save for `--load`).
 Editor save behavior: Enter saves to `--out` (or the `--map`/`--load` source file); quitting with unsaved changes auto-saves to `map.txt` in cwd when no `--out`/`--map`/`--load` was given. Any existing target file is backed up to `<file>.bak` before overwrite.
 
 CLI commands: `play` (default; `--seed`, `--difficulty`, `--load`, `--save`), `editor` (`--map`, `--load`, `--out`), `seed` (`--seed`, `--difficulty`, `--out`), `help`. `--version` prints the version.

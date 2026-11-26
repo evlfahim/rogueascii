@@ -39,4 +39,4 @@ Keep engine/ pure and UI-free (RNG, map gen, rules, editor model); expose create
 - [x] 13. Make editor --out actually control the save target and stop auto-writing map.txt in cwd when --out is given
 - [x] 14. Confirm or back up before overwriting an existing --map/--load file, and document the default map.txt behavior
 - [x] 15. Catch JSON parse/load failures in play --load and editor --load and print friendly schema-validation messages
-- [ ] 16. Add a short expected-format hint to editor load errors and cover the new save/error paths with tests
+- [x] 16. Add a short expected-format hint to editor load errors and cover the new save/error paths with tests

@@ -209,19 +209,36 @@ async function runEditor({ map, out = process.stdout, input = process.stdin, fil
   });
 }
 
+const EDITOR_ASCII_HINT = 'expected an ASCII map: rows of # (wall), . (floor), S (start), 8-200 tiles wide/high';
+const EDITOR_JSON_HINT = 'expected a JSON editor-map save ({"type":"editor-map","version":1,"map":{"width":W,"height":H,"tiles":[[...]]}})';
+
 async function cmdEditor(args) {
   let map;
   let file = args.map || null;
   if (file) {
-    const text = fs.readFileSync(file, 'utf8');
-    map = fromASCII(text);
+    let text;
+    try {
+      text = fs.readFileSync(file, 'utf8');
+    } catch (err) {
+      throw new Error(`could not read ASCII map file '${file}': ${err.message}\nHint: ${EDITOR_ASCII_HINT}`);
+    }
+    try {
+      map = fromASCII(text);
+    } catch (err) {
+      throw new Error(`invalid ASCII map '${file}': ${err.message}\nHint: ${EDITOR_ASCII_HINT}`);
+    }
   } else if (args.load) {
-    const data = loadFileOrExit(args.load, 'editor map');
+    let data;
+    try {
+      data = loadFileOrExit(args.load, 'editor map');
+    } catch (err) {
+      throw new Error(`${err.message}\nHint: ${EDITOR_JSON_HINT}`);
+    }
     let loaded;
     try {
       loaded = loadEditorMap(data);
     } catch (err) {
-      throw new Error(`invalid editor map save '${args.load}': ${err.message}`);
+      throw new Error(`invalid editor map save '${args.load}': ${err.message}\nHint: ${EDITOR_JSON_HINT}`);
     }
     map = { width: loaded.width, height: loaded.height, tiles: loaded.tiles };
     file = args.load;

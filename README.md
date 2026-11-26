@@ -9,9 +9,10 @@ Plain Node.js ESM (>= 20), no runtime dependencies, ANSI terminal UI, `node:test
 - `npm start` / `node src/cli.js play` — launch a run
 - `node src/cli.js seed --seed 42` — print seed/map info
 - `node src/cli.js editor --map mymap.txt` — open the built-in map editor
+- `node src/cli.js editor --out newmap.txt` — open a blank editor; Enter/quit saves to `newmap.txt` (never auto-writes `map.txt` when `--out` is given)
 - `node src/cli.js help` — full usage
 
-CLI commands: `play` (default; `--seed`, `--difficulty`, `--load`, `--save`), `editor` (`--map`, `--load`), `seed` (`--seed`, `--difficulty`, `--out`), `help`. `--version` prints the version.
+CLI commands: `play` (default; `--seed`, `--difficulty`, `--load`, `--save`), `editor` (`--map`, `--load`, `--out`), `seed` (`--seed`, `--difficulty`, `--out`), `help`. `--version` prints the version.
 
 ## Controls
 

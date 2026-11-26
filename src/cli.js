@@ -28,7 +28,7 @@ Options:
   --load <file>          Load a saved run (play) or editor map (editor)
   --save <file>          Save the run on exit (play)
   --map <file>           ASCII map file to open in the editor
-  --out <file>           Output file for seed/editor (optional)
+  --out <file>           Output file for seed/editor (optional; editor saves here instead of map.txt)
   --help, -h             Show help
   --version, -v          Show version
 
@@ -146,7 +146,7 @@ function renderEditor(editor, message = '') {
   return lines.join('\n');
 }
 
-async function runEditor({ map, out = process.stdout, input = process.stdin, file = null } = {}) {
+async function runEditor({ map, out = process.stdout, input = process.stdin, file = null, saveTarget = null } = {}) {
   const editor = createEditor(map);
   const draw = (msg = '') => {
     out.write('\x1b[2J\x1b[H' + renderEditor(editor, msg) + '\n');
@@ -172,7 +172,7 @@ async function runEditor({ map, out = process.stdout, input = process.stdin, fil
       else if (k === 'f') setTool(editor, 'floor');
       else if (k === 'b') setTool(editor, 'wall');
       else if (k === 'enter' || k === 'return') {
-        const target = file || 'map.txt';
+        const target = saveTarget || file || 'map.txt';
         fs.writeFileSync(target, toASCII(editor));
         draw(`Saved to ${target}`);
         return;
@@ -201,11 +201,14 @@ async function cmdEditor(args) {
   } else {
     map = blankMap();
   }
-  const result = await runEditor({ map, file });
-  if (result.editor && result.editor.dirty && !file) {
+  const result = await runEditor({ map, file, saveTarget: args.out || file });
+  if (result.editor && result.editor.dirty && !file && !args.out) {
     // default save path when none was given
     fs.writeFileSync('map.txt', toASCII(result.editor));
     process.stdout.write('Saved map.txt\n');
+  } else if (result.editor && result.editor.dirty && args.out) {
+    fs.writeFileSync(args.out, toASCII(result.editor));
+    process.stdout.write(`Saved ${args.out}\n`);
   }
 }
 

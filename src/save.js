@@ -92,6 +92,8 @@ export function saveRun(game) {
     over: game.over,
     winner: game.winner,
     options: game.options ?? {},
+    difficulty: game.difficulty ?? game.options?.difficulty ?? 'normal',
+    depth: game.depth ?? game.options?.depth ?? 1,
     map: { width: game.map.width, height: game.map.height, tiles: game.map.tiles.map(r => r.slice()) },
     player: { ...game.player, inventory: [...game.player.inventory] },
     enemies: game.enemies.map(e => ({ ...e })),
@@ -112,6 +114,8 @@ export function loadRun(json) {
   return {
     seed: String(data.seed),
     options: data.options ?? {},
+    difficulty: data.difficulty ?? data.options?.difficulty ?? 'normal',
+    depth: data.depth ?? data.options?.depth ?? 1,
     map: { width: data.map.width, height: data.map.height, tiles: data.map.tiles.map(r => r.slice()) },
     rng,
     player: { ...data.player, inventory: [...data.player.inventory] },

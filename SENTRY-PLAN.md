@@ -33,6 +33,6 @@ Keep engine/ pure and UI-free (RNG, map gen, rules, editor model); expose create
 - [x] 7. Add input loop and keybindings for move, wait, attack, inventory, editor
 - [x] 8. Add built-in map editor: load/save ASCII maps, paint tiles, validate bounds
 - [x] 9. Add JSON save/load for runs and editor maps with schema validation
-- [ ] 10. Add balance pass and difficulty presets (seed, depth, enemy density)
+- [x] 10. Add balance pass and difficulty presets (seed, depth, enemy density)
 - [ ] 11. Add CLI commands: play, editor, seed, help; verify with node src/cli.js --help
 - [ ] 12. Write README with how to run it and how to turn it into a plugin

@@ -1,6 +1,7 @@
 // Turn-based game rules: player, enemies, items. UI-free, deterministic per seed.
 import { createRng } from './rng.js';
 import { generateMap, isFloor } from './mapgen.js';
+import { applyDifficulty, scaleEnemySpec } from './difficulty.js';
 
 const ENEMY_KINDS = {
   rat:    { glyph: 'r', hp: 4,  attack: 2, defense: 0, xp: 5,  aggro: 8 },
@@ -24,7 +25,8 @@ function floorTiles(map) {
 }
 
 export function createGame(seed = 0, options = {}) {
-  const map = options.map || generateMap(seed, options.mapOptions || {});
+  const diff = applyDifficulty(options);
+  const map = options.map || generateMap(seed, diff.mapOptions);
   const rng = createRng(`${seed}:game`);
   const tiles = floorTiles(map);
   const occupied = new Set();
@@ -47,13 +49,13 @@ export function createGame(seed = 0, options = {}) {
     alive: true,
   };
 
-  const enemyCount = options.enemyCount ?? 8;
+  const enemyCount = diff.enemyCount;
   const kinds = Object.keys(ENEMY_KINDS);
   const enemies = [];
   for (let i = 0; i < enemyCount; i++) {
     const t = pickTile();
     const kind = kinds[rng.int(0, kinds.length - 1)];
-    const spec = ENEMY_KINDS[kind];
+    const spec = scaleEnemySpec(ENEMY_KINDS[kind], diff.enemyScale);
     enemies.push({
       id: i + 1, kind, x: t.x, y: t.y,
       hp: spec.hp, maxHp: spec.hp,
@@ -63,7 +65,7 @@ export function createGame(seed = 0, options = {}) {
     });
   }
 
-  const itemCount = options.itemCount ?? 5;
+  const itemCount = diff.itemCount;
   const itemKinds = Object.keys(ITEM_KINDS);
   const items = [];
   for (let i = 0; i < itemCount; i++) {
@@ -75,6 +77,8 @@ export function createGame(seed = 0, options = {}) {
   return {
     seed: String(seed),
     options,
+    difficulty: diff.difficulty,
+    depth: diff.depth,
     map, rng, player, enemies, items,
     turn: 0,
     over: false,

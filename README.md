@@ -19,3 +19,6 @@ Zero-dependency terminal roguelike: procedural dungeons, permadeath, built-in ma
 `src/loop.js` (terminal adapter): `runLoop(game, { out, input })` — raw-mode keypress loop, redraws each frame, resolves with `{ game, quit }` or `{ game, editor: true }`.
 
 Keybindings: arrows/WASD/HJKL move, space/./x wait, I inventory, E editor, R restart, Q quit.
+
+## Difficulty presets
+`createGame(seed, { difficulty: 'novice'|'normal'|'hard'|'nightmare', depth, enemyDensity, enemyCount, itemCount, enemyScale, mapOptions })` — presets scale enemy count/HP/attack/XP and map size. `applyDifficulty` merges overrides; `scaleEnemySpec` scales enemy specs. Difficulty and depth are persisted in save files.

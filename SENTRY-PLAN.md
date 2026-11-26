@@ -31,7 +31,7 @@ Keep engine/ pure and UI-free (RNG, map gen, rules, editor model); expose create
 - [x] 5. Add permadeath flow: death screen, run summary, restart command
 - [x] 6. Add ANSI retro renderer: tiles, colors, HUD, minimap
 - [x] 7. Add input loop and keybindings for move, wait, attack, inventory, editor
-- [ ] 8. Add built-in map editor: load/save ASCII maps, paint tiles, validate bounds
+- [x] 8. Add built-in map editor: load/save ASCII maps, paint tiles, validate bounds
 - [ ] 9. Add JSON save/load for runs and editor maps with schema validation
 - [ ] 10. Add balance pass and difficulty presets (seed, depth, enemy density)
 - [ ] 11. Add CLI commands: play, editor, seed, help; verify with node src/cli.js --help

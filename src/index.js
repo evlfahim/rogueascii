@@ -4,3 +4,4 @@ export { createRng, hashSeed } from './rng.js';
 export { generateMap, isFloor, reachableFloorCount, countFloor, TILE } from './mapgen.js';
 export { createGame, step, ENEMY_KINDS, ITEM_KINDS } from './game.js';
 export { runSummary, deathScreen, victoryScreen, restart } from './summary.js';
+export { renderFrame, renderMap, renderHud, renderMinimap, renderLog, viewport, color, COLORS } from './render.js';

@@ -74,10 +74,12 @@ export function createGame(seed = 0, options = {}) {
 
   return {
     seed: String(seed),
+    options,
     map, rng, player, enemies, items,
     turn: 0,
     over: false,
     winner: null, // 'player' | 'enemy'
+    stats: { kills: 0, itemsCollected: 0, damageDealt: 0, damageTaken: 0 },
     log: [],
   };
 }
@@ -110,6 +112,7 @@ function grantXp(game, amount) {
 
 function pickupItem(game, item) {
   item.taken = true;
+  game.stats.itemsCollected++;
   const spec = ITEM_KINDS[item.kind];
   if (item.kind === 'potion') {
     game.player.hp = Math.min(game.player.maxHp, game.player.hp + spec.heal);
@@ -131,6 +134,7 @@ function enemyAct(game, enemy) {
     // attack player
     const dmg = damage(game.rng, enemy.attack, p.defense);
     p.hp -= dmg;
+    game.stats.damageTaken += dmg;
     game.log.push(`${enemy.kind} hits you for ${dmg}.`);
     if (p.hp <= 0) {
       p.hp = 0; p.alive = false; game.over = true; game.winner = 'enemy';
@@ -179,8 +183,10 @@ export function step(game, action) {
       const dmg = damage(game.rng, p.attack, target.defense);
       target.hp -= dmg;
       game.log.push(`You hit ${target.kind} for ${dmg}.`);
+      game.stats.damageDealt += dmg;
       if (target.hp <= 0) {
         target.alive = false;
+        game.stats.kills++;
         game.log.push(`${target.kind} dies. +${target.xp} XP.`);
         grantXp(game, target.xp);
         if (game.enemies.every(e => !e.alive)) {

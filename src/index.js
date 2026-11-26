@@ -3,3 +3,4 @@ export const VERSION = '0.1.0';
 export { createRng, hashSeed } from './rng.js';
 export { generateMap, isFloor, reachableFloorCount, countFloor, TILE } from './mapgen.js';
 export { createGame, step, ENEMY_KINDS, ITEM_KINDS } from './game.js';
+export { runSummary, deathScreen, victoryScreen, restart } from './summary.js';

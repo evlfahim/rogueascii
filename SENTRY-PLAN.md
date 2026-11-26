@@ -28,7 +28,7 @@ Keep engine/ pure and UI-free (RNG, map gen, rules, editor model); expose create
 - [x] 2. Implement seeded RNG and unit tests (node --test test/rng.test.js)
 - [x] 3. Implement procedural dungeon generator with deterministic seeds and tests
 - [x] 4. Implement player, enemies, items, and turn-based rules with tests
-- [ ] 5. Add permadeath flow: death screen, run summary, restart command
+- [x] 5. Add permadeath flow: death screen, run summary, restart command
 - [ ] 6. Add ANSI retro renderer: tiles, colors, HUD, minimap
 - [ ] 7. Add input loop and keybindings for move, wait, attack, inventory, editor
 - [ ] 8. Add built-in map editor: load/save ASCII maps, paint tiles, validate bounds

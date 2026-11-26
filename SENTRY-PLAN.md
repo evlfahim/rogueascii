@@ -26,7 +26,7 @@ Keep engine/ pure and UI-free (RNG, map gen, rules, editor model); expose create
 ## Steps
 - [x] 1. Scaffold package.json, src/, test/, and run node --test to confirm the harness
 - [x] 2. Implement seeded RNG and unit tests (node --test test/rng.test.js)
-- [ ] 3. Implement procedural dungeon generator with deterministic seeds and tests
+- [x] 3. Implement procedural dungeon generator with deterministic seeds and tests
 - [ ] 4. Implement player, enemies, items, and turn-based rules with tests
 - [ ] 5. Add permadeath flow: death screen, run summary, restart command
 - [ ] 6. Add ANSI retro renderer: tiles, colors, HUD, minimap

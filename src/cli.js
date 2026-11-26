@@ -84,11 +84,30 @@ function cmdSeed(args) {
   else process.stdout.write(text);
 }
 
+
+function loadFileOrExit(file, what) {
+  let text;
+  try {
+    text = fs.readFileSync(file, 'utf8');
+  } catch (err) {
+    throw new Error(`could not read ${what} file '${file}': ${err.message}`);
+  }
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    throw new Error(`invalid ${what} file '${file}': not valid JSON (${err.message})`);
+  }
+}
+
 async function cmdPlay(args) {
   let game;
   if (args.load) {
-    const json = fs.readFileSync(args.load, 'utf8');
-    game = loadRun(json);
+    const data = loadFileOrExit(args.load, 'run save');
+    try {
+      game = loadRun(data);
+    } catch (err) {
+      throw new Error(`invalid run save '${args.load}': ${err.message}`);
+    }
     process.stdout.write(`Loaded run from ${args.load} (seed ${game.seed}, turn ${game.turn})\n`);
   } else {
     const seed = args.seed !== undefined ? String(args.seed) : randomSeed();
@@ -197,7 +216,13 @@ async function cmdEditor(args) {
     const text = fs.readFileSync(file, 'utf8');
     map = fromASCII(text);
   } else if (args.load) {
-    const loaded = loadEditorMap(fs.readFileSync(args.load, 'utf8'));
+    const data = loadFileOrExit(args.load, 'editor map');
+    let loaded;
+    try {
+      loaded = loadEditorMap(data);
+    } catch (err) {
+      throw new Error(`invalid editor map save '${args.load}': ${err.message}`);
+    }
     map = { width: loaded.width, height: loaded.height, tiles: loaded.tiles };
     file = args.load;
   } else {

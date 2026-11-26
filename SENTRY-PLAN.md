@@ -24,7 +24,7 @@ Plain Node.js ESM, zero runtime dependencies, ANSI terminal UI, node:test
 Keep engine/ pure and UI-free (RNG, map gen, rules, editor model); expose createGame/generateMap/step/editMap as an ESM API, then wrap with a terminal adapter or future desktop/plugin host.
 
 ## Steps
-- [ ] 1. Scaffold package.json, src/, test/, and run node --test to confirm the harness
+- [x] 1. Scaffold package.json, src/, test/, and run node --test to confirm the harness
 - [ ] 2. Implement seeded RNG and unit tests (node --test test/rng.test.js)
 - [ ] 3. Implement procedural dungeon generator with deterministic seeds and tests
 - [ ] 4. Implement player, enemies, items, and turn-based rules with tests

@@ -1,0 +1,17 @@
+{
+  "name": "rogueascii",
+  "version": "0.1.0",
+  "description": "Zero-dependency terminal roguelike: procedural dungeons, permadeath, built-in map editor.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node src/cli.js",
+    "play": "node src/cli.js play",
+    "editor": "node src/cli.js editor"
+  },
+  "license": "MIT"
+}

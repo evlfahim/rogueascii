@@ -1,0 +1,2 @@
+// RogueASCII engine entry point. UI-free: RNG, map gen, rules, editor model.
+export const VERSION = '0.1.0';

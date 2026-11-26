@@ -11,6 +11,7 @@ import { runLoop } from './loop.js';
 import { createEditor, moveCursor, setTool, paint, setStart, findStart, toASCII, fromASCII, editorToMap, EDITOR_TILES } from './editor.js';
 import { saveRun, loadRun, saveEditorMap, loadEditorMap } from './save.js';
 import { normalizeKey } from './input.js';
+import { writeWithBackup } from './backup.js';
 
 const USAGE = `RogueASCII v${VERSION} — terminal roguelike
 
@@ -29,6 +30,7 @@ Options:
   --save <file>          Save the run on exit (play)
   --map <file>           ASCII map file to open in the editor
   --out <file>           Output file for seed/editor (optional; editor saves here instead of map.txt)
+                         (existing target files are backed up to <file>.bak before overwrite)
   --help, -h             Show help
   --version, -v          Show version
 
@@ -173,8 +175,8 @@ async function runEditor({ map, out = process.stdout, input = process.stdin, fil
       else if (k === 'b') setTool(editor, 'wall');
       else if (k === 'enter' || k === 'return') {
         const target = saveTarget || file || 'map.txt';
-        fs.writeFileSync(target, toASCII(editor));
-        draw(`Saved to ${target}`);
+        const { backup } = writeWithBackup(target, toASCII(editor));
+        draw(`Saved to ${target}${backup ? ` (backup: ${backup})` : ''}`);
         return;
       } else if (k === ' ' || k === 'x') {
         paint(editor, editor.cursor.x, editor.cursor.y);
@@ -204,11 +206,11 @@ async function cmdEditor(args) {
   const result = await runEditor({ map, file, saveTarget: args.out || file });
   if (result.editor && result.editor.dirty && !file && !args.out) {
     // default save path when none was given
-    fs.writeFileSync('map.txt', toASCII(result.editor));
-    process.stdout.write('Saved map.txt\n');
+    const { backup } = writeWithBackup('map.txt', toASCII(result.editor));
+    process.stdout.write(`Saved map.txt${backup ? ` (backup: ${backup})` : ''}\n`);
   } else if (result.editor && result.editor.dirty && args.out) {
-    fs.writeFileSync(args.out, toASCII(result.editor));
-    process.stdout.write(`Saved ${args.out}\n`);
+    const { backup } = writeWithBackup(args.out, toASCII(result.editor));
+    process.stdout.write(`Saved ${args.out}${backup ? ` (backup: ${backup})` : ''}\n`);
   }
 }
 

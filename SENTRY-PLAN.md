@@ -37,6 +37,6 @@ Keep engine/ pure and UI-free (RNG, map gen, rules, editor model); expose create
 - [x] 11. Add CLI commands: play, editor, seed, help; verify with node src/cli.js --help
 - [x] 12. Write README with how to run it and how to turn it into a plugin
 - [x] 13. Make editor --out actually control the save target and stop auto-writing map.txt in cwd when --out is given
-- [ ] 14. Confirm or back up before overwriting an existing --map/--load file, and document the default map.txt behavior
+- [x] 14. Confirm or back up before overwriting an existing --map/--load file, and document the default map.txt behavior
 - [ ] 15. Catch JSON parse/load failures in play --load and editor --load and print friendly schema-validation messages
 - [ ] 16. Add a short expected-format hint to editor load errors and cover the new save/error paths with tests

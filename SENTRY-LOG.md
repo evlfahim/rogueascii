@@ -1,0 +1,1 @@
+- 2026-11-26 11:43 Step 1 done: Scaffolded RogueASCII: package.json (ESM, zero deps, node>=20, test/start/play/editor scripts), src/index.js engine entry (VERSION export), test/smoke.test.js, README.md. Verified `npm test` passes (1/1).

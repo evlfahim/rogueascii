@@ -8,3 +8,4 @@ export { KEY_BINDINGS, normalizeKey, keyToAction, inventoryLines, handleKey } fr
 export { runLoop } from './loop.js';
 export { renderFrame, renderMap, renderHud, renderMinimap, renderLog, viewport, color, COLORS } from './render.js';
 export { createEditor, validateMap, paint, paintLine, moveCursor, setTool, setStart, findStart, toASCII, fromASCII, editorToMap, EDITOR_TILES, EDITOR_LIMITS, inBounds } from './editor.js';
+export { SAVE_VERSION, validateRun, saveRun, loadRun, validateEditorMap, saveEditorMap, loadEditorMap } from './save.js';

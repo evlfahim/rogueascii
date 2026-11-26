@@ -11,3 +11,9 @@ Zero-dependency terminal roguelike: procedural dungeons, permadeath, built-in ma
 ## Layout
 - `src/` — engine (UI-free) + terminal adapter
 - `test/` — node:test suites
+
+## Input loop
+`src/input.js` (pure, UI-free): `KEY_BINDINGS`, `normalizeKey` (handles ANSI arrow escapes), `keyToAction`, `handleKey` (move/wait/attack, inventory toggle, editor signal, restart, quit), `inventoryLines`.
+`src/loop.js` (terminal adapter): `runLoop(game, { out, input })` — raw-mode keypress loop, redraws each frame, resolves with `{ game, quit }` or `{ game, editor: true }`.
+
+Keybindings: arrows/WASD/HJKL move, space/./x wait, I inventory, E editor, R restart, Q quit.

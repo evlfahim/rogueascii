@@ -30,7 +30,7 @@ Keep engine/ pure and UI-free (RNG, map gen, rules, editor model); expose create
 - [x] 4. Implement player, enemies, items, and turn-based rules with tests
 - [x] 5. Add permadeath flow: death screen, run summary, restart command
 - [x] 6. Add ANSI retro renderer: tiles, colors, HUD, minimap
-- [ ] 7. Add input loop and keybindings for move, wait, attack, inventory, editor
+- [x] 7. Add input loop and keybindings for move, wait, attack, inventory, editor
 - [ ] 8. Add built-in map editor: load/save ASCII maps, paint tiles, validate bounds
 - [ ] 9. Add JSON save/load for runs and editor maps with schema validation
 - [ ] 10. Add balance pass and difficulty presets (seed, depth, enemy density)
